@@ -4,6 +4,7 @@ This is a contributor-maintained supplement to Left to Solve. The linked desk en
 
 | Work | Contribution |
 | --- | --- |
+| [Eight-by-eight Latin matching markets](notebook/lefttosolve-latin-eight.md) | Computer-assisted proof that the exact maximum is 268. Includes a Lean reduction and separate implementations for each finite check. |
 | [Harmonic gcd](notebook/lefttosolve-a093818.md) | Least index for 16843, and explicit witnesses for every odd prime below 1000. Two exact checkers. |
 | [Decimal fixed points](notebook/lefttosolve-a113010.md) | Independent replication through 100,000 digits and Lean equivalence. The desk reports two million digits. |
 | [Counting zero digits](notebook/lefttosolve-a033093-growth.md) | Density bound and a [submitted growth reduction](https://github.com/lefttosolve2/open-math-agents/pull/133434). The [separate classification note](notebook/lefttosolve-a033093.md) credits the earlier all-integer proof. |
