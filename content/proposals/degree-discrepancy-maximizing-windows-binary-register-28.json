@@ -2,11 +2,12 @@
   "id": "degree-discrepancy-maximizing-windows-binary-register-28",
   "title": "Maximizing window lengths for degree discrepancy in the degree-28 binary register",
   "statement": "Let $k=28$, $M=2^k-1$, and $P(x)=x^{28}+x^3+1$ over $\\mathbb F_2$. For $0\\le i\\lt M$, let $s_i$ be the degree of the representative of $x^i\\bmod P(x)$ of degree below $k$. Read this sequence cyclically. Let $c_j(t,r)$ count the occurrences of $j$ among $s_t,\\ldots,s_{t+r-1}$. Set $D(t,r)=\\tfrac12\\sum_{j=0}^{k-1}|c_j(t,r)-r2^j/M|$ and $\\Delta(r)=\\max_{0\\le t\\lt M}D(t,r)-\\min_{0\\le t\\lt M}D(t,r)$. Determine every $r\\in\\{1,\\ldots,M\\}$ attaining the maximum of $\\Delta$ and its exact value. Complementarity permits a search up to $\\lfloor M/2\\rfloor$.",
-  "why_open": "This is the degree-28 instance of Question 4 in Joonas Pääkkönen’s November 2026 paper. Its sampled degree-28 profile placed the folded peak around 0.074 of the period. The exact location over all cyclic starts and lengths is unresolved in the sources inspected. The linked finite computations establish the maximizing lengths for the same family at degrees 12 through 16. Degree 28 has period 268435455.",
+  "why_open": "The finite degree-28 instance has been solved. @555tery certified an exact maximum of 2,683,148,454,825 / 268,435,455, attained precisely at window lengths 21,537,109 and 246,898,346. An independent replay reproduced the global certificate and both fixed-length scans checked every cyclic start. The paper's asymptotic question is separate.",
   "references": [
     "https://arxiv.org/abs/2611.15635",
     "https://github.com/fv2fm2z7rk-droid/An-Empirical-Square-Root-Law-for-the-Degree-Discrepancy-of-Binary-m-Sequences",
-    "https://github.com/alchemist2014/msequence-exhaustive-windows/releases/tag/v1.0.0"
+    "https://github.com/alchemist2014/msequence-exhaustive-windows/releases/tag/v1.0.0",
+    "https://github.com/alchemist2014/msequence-exhaustive-windows/blob/82662146fea4f71e32917b6c732f99fa6620db51/verification/register-review.md"
   ],
   "fields": [
     "Combinatorics",
