@@ -1,0 +1,18 @@
+{
+  "id": "bounded-blocks-four-dilates",
+  "title": "Can the sums of four dilates approach a bounded union of arithmetic progressions?",
+  "statement": "For a nonempty finite set $A\\subseteq\\mathbb Z$ write $S(A)=\\{a+2b+3c+6d:a,b,c,d\\in A\\}$. All four variables range independently over the same set.\n\nDoes there exist a fixed positive integer $K$ and a sequence of sets $A_j$ with sizes $n_j\\to\\infty$ such that both\n$$|S(A_j)|=n_j^4-o(n_j^4)\\qquad\\text{and}\\qquad |S(A_j)\\triangle P_j|=o(n_j^4)$$\nhold for some $P_j$ that is a union of at most $K$ finite arithmetic progressions of a common positive integer step $d_j$? Here $\\triangle$ denotes symmetric difference. The endpoints and step may vary freely with $j$. Existence along any unbounded subsequence of sizes is sufficient.\n\nEquivalently, a negative answer requires a constant $\\delta_K>0$ for each fixed $K$ such that $n^4-|S(A)|+|S(A)\\triangle P|\\ge\\delta_K n^4$ for every sufficiently large $n$, all $n$-element $A$ and all such unions $P$.",
+  "why_open": "The first preprint below asks this question in its section on prime exponent coordinates. Its rank bound permits the product of the two independent dilations 2 and 3. The second preprint, Theorem 7, rules out every $K\\le3$. It also excludes arbitrary fixed $K$ when the normalized endpoints converge on a common grid. The question allows incommensurable limiting endpoints. A polynomial with four terms passes the two root tests used to exclude three progressions. Passing these necessary tests gives no construction. The last paragraph of the three-block section leaves existence for any larger fixed bound open. Both preprints are from the proposer's AI-assisted research programme.",
+  "references": [
+    "https://doi.org/10.5281/zenodo.25138893",
+    "https://doi.org/10.5281/zenodo.25140471",
+    "https://github.com/alchemist2014/left-to-solve-research/releases/tag/grid-step-laws-v1"
+  ],
+  "fields": [
+    "Combinatorics",
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "year": 2026,
+  "proposer": "alchemist2014"
+}
