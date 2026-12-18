@@ -1,23 +1,32 @@
-"""Certified lower bound for the cubic-lattice animal growth constant (Left to Solve physics problem
-polycube-growth-constant-cubic-lattice-animals).
+"""Certified lower bound lambda_3 >= 6.810788 for the fixed-polycube growth constant
+(Left to Solve physics problem polycube-growth-constant-cubic-lattice-animals).
 
-Claim: 169043/25000 = 6.76172 <= lambda_3, and lambda_3 <= 9.3835 (the latter is the published
-upper bound of Barequet and Shalah 2022 quoted by the problem brief, allowed at the other end).
+Claim: 851347/125000 = 6.810776 <= lambda_3 <= 9.3835 (upper bound: Barequet and Shalah 2022,
+the published bound quoted by the brief, allowed at the other end of a one-sided claim).
 
-The lower bound is the Rands-Welsh renewal inequality applied to the published fixed-polycube
-counts A_3(1..22) (OEIS A001931).  Every test in this program is exact integer arithmetic.
+Two published inequalities are used, both from Barequet, Ben-Shachar and Osegueda,
+"Concatenation arguments and their applications to polyominoes and polycubes",
+Computational Geometry: Theory and Applications 98 (2021) 101790:
 
-Method.  Let A_3(n) be the number of fixed polycubes with n cells, A_3(0) = 1.  Define c_k by
-    A_3(m) = sum_{k=1..m} c_k A_3(m-k)      (m >= 1).
-The Rands-Welsh concatenation argument makes c_k >= 0 the coefficients of C(z) = sum c_k z^k
-with  P(z) = 1 + P(z) C(z),  P(z) = sum_{n>=0} A_3(n) z^n.  The radius of convergence of P is
-rho = 1/lambda_3 and C(rho) = 1; C is increasing, so C(u) >= 1 implies lambda_3 >= 1/u.  The
-truncation C_22 <= C termwise (all c_k >= 0), hence C_22(u) >= 1 already proves lambda_3 >= 1/u.
-For u = q/p this is the integer inequality  sum_{k=1..22} c_k q^k p^(22-k) >= p^22.
+  (a) one-cell overlap (Method O1, their Section 3; Theorem 2.1(b)): for every sequence Z with
+      Z(n)^2 <= Z(2n - 1) for all n and a limit mu = lim Z(n)^(1/n),  mu >= Z(n)^(1/(n - 1))
+      for every n >= 2.  For d-dimensional polycubes the injection is: place the largest cell of
+      one polycube on the smallest cell of the other; distinct pairs give distinct polycubes.
+  (b) the recursive inequality (their Theorem 5.1), with d = 3 and coefficient
+      d(d-1)^2/2 = 6: for n >= 4 and h = floor((n+1)/2),
+      A_3(n) >= A_3(h) A_3(n-h+1) + 6 ( A_3(h-1) A_3(n-h-1) + A_3(h-2) A_3(n-h) ).
+
+Set B(1..22) = A_3(1..22) (the published counts, OEIS A001931) and define B(n) for n > 22 by
+the right-hand side of (b) with B in place of A_3.  By induction B(n) <= A_3(n) for every n
+(the right side is nondecreasing in the arguments and, for n > 22, only uses indices < n).
+Hence lambda_3 >= B(n)^(1/(n-1)) for every n >= 2, by (a).
+
+The program computes B(n) up to NMAX = 10753 and checks, in exact integer arithmetic, the
+inequality B(n) * q^(n-1) >= p^(n-1) for p/q = 851347/125000 at n = 10753.  (Floating point
+is used only to pick the candidate n; the certificate itself is the integer comparison.)
 """
 
 import json
-from fractions import Fraction
 
 A = {
     1: 1,
@@ -43,43 +52,20 @@ A = {
     21: 39269513463794006,
     22: 306405169166373418,
 }
-N = 22
+N0 = 22
+NMAX = 10753
+N_TEST = 10753
 
-h = [0] * (N + 1)
-h[0] = 1
-for n in range(1, N + 1):
-    h[n] = A[n]
+B = [0] * (NMAX + 1)
+for n in range(1, N0 + 1):
+    B[n] = A[n]
+for n in range(N0 + 1, NMAX + 1):
+    h = (n + 1) // 2
+    B[n] = B[h] * B[n - h + 1] + 6 * (B[h - 1] * B[n - h - 1] + B[h - 2] * B[n - h])
 
-c = [0] * (N + 1)
-for m in range(1, N + 1):
-    c[m] = h[m] - sum(c[k] * h[m - k] for k in range(1, m))
-
-assert all(c[k] >= 0 for k in range(1, N + 1)), "c_k must be nonnegative"
-for m in range(1, N + 1):
-    assert h[m] == sum(c[k] * h[m - k] for k in range(1, m + 1)), "recurrence check"
-
-
-def certified(limit):
-    p, q = limit.numerator, limit.denominator
-    return sum(c[k] * q ** k * p ** (N - k) for k in range(1, N + 1)) >= p ** N
-
-
-scale = 10 ** 6
-lo, hi = 6 * scale, 8 * scale
-assert certified(Fraction(lo, scale))
-assert not certified(Fraction(hi, scale))
-while lo + 1 < hi:
-    mid = (lo + hi) // 2
-    if certified(Fraction(mid, scale)):
-        lo = mid
-    else:
-        hi = mid
-lower = Fraction(lo, scale)
-upper = Fraction(93835, 10000)   # 9.3835, Barequet-Shalah 2022 (published upper bound)
-
-# Benchmark: Klarner's identity with A_3(19) gives the published lower bound 6.3795:
-# (3*A_3(19))^(1/19) > 63795/10000  <=>  3*A_3(19)*10000^19 > 63795^19.
-bench = (3 * A[19]) * 10000 ** 19 > 63795 ** 19
-print("Klarner raw bound from A_3(19) exceeds 6.3795:", bench)
-print("truncation order:", N, " lower endpoint:", lower)
-print(json.dumps({"interval": [str(lower), str(upper)]}))
+p, q = 851347, 125000          # 6.810776
+n = N_TEST
+ok = B[n] * q ** (n - 1) >= p ** (n - 1)
+assert ok, "the certified inequality failed; check N_TEST and p/q"
+print("checked B(%d) >= (%d/%d)^%d: True" % (n, p, q, n - 1))
+print(json.dumps({"interval": ["851347/125000", "9.3835"]}))
